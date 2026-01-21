@@ -1,0 +1,211 @@
+================================================================================
+COMMERCIAL CLEANING QUOTE TOOL - SETUP INSTRUCTIONS
+================================================================================
+
+This guide will walk you through setting up your quote tool in Google Sheets.
+Estimated time: 10-15 minutes
+
+================================================================================
+STEP 1: UPLOAD TO GOOGLE DRIVE
+================================================================================
+
+1. Open Google Drive (https://drive.google.com)
+2. Click the "+ New" button in the top left
+3. Select "File upload"
+4. Navigate to this folder and select "Commercial_Cleaning_Quote_Tool.xlsx"
+5. Wait for upload to complete
+
+================================================================================
+STEP 2: CONVERT TO GOOGLE SHEETS
+================================================================================
+
+1. In Google Drive, find the file you just uploaded
+2. Double-click to open it
+3. At the top, you'll see a banner saying "This file is in Excel format"
+4. Click "Open with Google Sheets" (or it may open automatically)
+5. The file will convert and open as a Google Sheet
+
+IMPORTANT: The formulas and dropdowns should transfer automatically.
+           If any dropdowns don't work, see TROUBLESHOOTING at the bottom.
+
+================================================================================
+STEP 3: ADD THE APPS SCRIPT (for PDF & Email features)
+================================================================================
+
+1. With your Google Sheet open, go to the menu:
+   Extensions > Apps Script
+
+2. This opens the Script Editor in a new tab
+
+3. You'll see some default code like:
+   function myFunction() {
+   }
+
+4. DELETE all the existing code (select all, delete)
+
+5. Open the file "GoogleAppsScript.js" from this folder
+
+6. Copy ALL the code (Ctrl+A to select all, Ctrl+C to copy)
+
+7. Paste it into the Apps Script editor (Ctrl+V)
+
+8. Click the floppy disk icon (Save) or press Ctrl+S
+
+9. Name your project when prompted (e.g., "Quote Tool Scripts")
+
+10. Close the Apps Script tab
+
+11. Go back to your Google Sheet and REFRESH the page (F5)
+
+================================================================================
+STEP 4: AUTHORIZE THE SCRIPT (First Time Only)
+================================================================================
+
+1. After refreshing, you'll see a new menu: "Quote Tools"
+
+2. Click: Quote Tools > Generate PDF
+
+3. A dialog will appear: "Authorization Required"
+
+4. Click "Continue"
+
+5. Select your Google account
+
+6. You'll see a warning: "Google hasn't verified this app"
+
+7. Click "Advanced" (bottom left)
+
+8. Click "Go to Quote Tool Scripts (unsafe)"
+   (Don't worry - this is YOUR script, it's safe)
+
+9. Click "Allow"
+
+10. The PDF will now generate!
+
+================================================================================
+STEP 5: CUSTOMIZE FOR YOUR BUSINESS
+================================================================================
+
+A. Update Company Info in the Sheet:
+   - Go to "Quote Input" sheet
+   - Cell A3: Change "YOUR COMPANY NAME" to your company name
+   - Cell A4: Change to your address
+   - Cell A5: Change to your phone and email
+
+   - Go to "PDF Template" sheet
+   - Cell A1: Change "YOUR COMPANY NAME" to your company name
+   - Cell A2: Change to your address
+   - Cell A3: Change to your phone and email
+
+B. Update Apps Script Settings:
+   - Go to Extensions > Apps Script
+   - Near the top, find the CONFIG section (around line 20)
+   - Update these values:
+     * companyName: "Your Company Name"
+     * companyEmail: "your@email.com"
+     * companyPhone: "(555) 123-4567"
+   - Save the script (Ctrl+S)
+
+C. Adjust Pricing (if needed):
+   - Go to "Rate Tables" sheet
+   - Modify any rates to match your local market
+   - The Quote Input sheet will automatically use your new rates
+
+================================================================================
+HOW TO USE THE QUOTE TOOL
+================================================================================
+
+1. ENTER CLIENT INFO:
+   - Go to "Quote Input" sheet
+   - Fill in client name, contact, email, phone, address (cells B8-B12)
+
+2. ENTER FACILITY DETAILS:
+   - Square footage (B15)
+   - Building type - use dropdown (B16)
+   - Number of restrooms, breakrooms, floors (B17-B19)
+
+3. SELECT FREQUENCY:
+   - Cleaning frequency - use dropdown (B22)
+
+4. ADD OPTIONAL SERVICES:
+   - Fill in quantities for any add-on services (B25-B32)
+   - Leave as 0 if not needed
+
+5. REVIEW THE QUOTE:
+   - Calculations appear automatically on the right side (columns F-H)
+   - Monthly total is in cell G33
+
+6. GENERATE PDF:
+   - Click: Quote Tools > Generate PDF
+   - PDF is saved to a "Cleaning Quotes" folder in your Google Drive
+
+7. EMAIL TO CUSTOMER:
+   - Make sure customer email is entered in B10
+   - Click: Quote Tools > Email Quote to Customer
+   - Customer receives email with PDF attached
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+Your files are in:
+OneDrive - Master Agent Commissions/Claude Code Projects/Commercial Cleaning Quote Tool/
+
+Files included:
+- Commercial_Cleaning_Quote_Tool.xlsx  (The main spreadsheet)
+- GoogleAppsScript.js                  (Script to copy/paste)
+- SETUP_INSTRUCTIONS.txt               (This file)
+- build_quote_tool.py                  (Script that built the Excel file)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Dropdowns don't work after converting to Google Sheets
+SOLUTION:
+1. Select cell B16 (Building Type)
+2. Go to Data > Data validation
+3. Click "Add rule"
+4. Criteria: "Dropdown (from a range)"
+5. Enter: 'Rate Tables'!A3:A8
+6. Click Done
+7. Repeat for B22 (Frequency) using range: 'Rate Tables'!E3:E9
+
+PROBLEM: "Quote Tools" menu doesn't appear
+SOLUTION:
+1. Make sure you saved the Apps Script
+2. Refresh the Google Sheet page (F5)
+3. Wait a few seconds - it can take a moment to load
+
+PROBLEM: PDF looks wrong or has gridlines
+SOLUTION:
+1. Go to PDF Template sheet
+2. Go to View > Show > uncheck "Gridlines"
+3. Regenerate the PDF
+
+PROBLEM: Email won't send
+SOLUTION:
+1. Check that the email address in B10 is valid
+2. Make sure you completed the authorization in Step 4
+3. Check your Gmail "Sent" folder to confirm
+
+PROBLEM: Formulas show errors (#REF! or #N/A)
+SOLUTION:
+1. Make sure all three sheets exist: Quote Input, Rate Tables, PDF Template
+2. Check that sheet names match exactly (case sensitive)
+3. Re-upload the Excel file and try again
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Once this is working:
+1. Create a test quote for a fake customer
+2. Generate the PDF and review it
+3. Send a test email to yourself
+4. Adjust rates in the Rate Tables to match your market
+5. Add your logo (optional - insert image in PDF Template sheet)
+
+For customization help or questions, let me know!
+
+================================================================================
